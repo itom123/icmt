@@ -414,7 +414,7 @@ const speculativeMissing = new Set();
 const newFiles = {};
 let iconCoverage = null;
 let bytesFetched = 0;
-let pendingRemovalCount = 0;
+const pendingRemovals = [];
 
 function enqueue(candidate, kind, from, docBase = null) {
   if (!candidate) return;
@@ -460,7 +460,7 @@ function addPendingRemoval(url, entry, reason) {
     removed.push({ url, path: entry.path, reason });
     return null;
   }
-  pendingRemovalCount++;
+  pendingRemovals.push({ url, path: entry.path, misses, reason });
   return { ...entry, misses };
 }
 
@@ -654,7 +654,6 @@ if (clean) {
 
 const finishedAt = new Date().toISOString();
 const totalBytes = Object.values(filesSorted).reduce((n, e) => n + e.bytes, 0);
-const hasChanges = added.length + changed.length + removed.length > 0;
 
 const manifest = {
   version: 1,
@@ -678,7 +677,7 @@ const lastRun = {
   added: added.length,
   changed: changed.length,
   removed: removed.length,
-  pendingRemovals: pendingRemovalCount,
+  pendingRemovals: pendingRemovals.length,
   unchanged: Math.max(0, Object.keys(filesSorted).length - added.length - changed.length),
   orphanFilesPruned: orphanCount,
   missing: Object.keys(missingSorted),
@@ -699,13 +698,17 @@ if (clean) {
   }
   if (prevManifestText !== manifestText) await atomicWrite(MANIFEST_FILE, manifestText);
 
-  if (hasChanges) {
+  // Record anything that changes the committed state: content changes, or manifest-only
+  // transitions such as the first miss of a two-strike removal or its recovery.
+  const manifestChanged = prevManifestText !== manifestText;
+  if (added.length + changed.length + removed.length > 0 || manifestChanged) {
     const changeRecord = {
       at: startedAt,
       origin: ORIGIN,
       added,
       changed,
       removed,
+      pendingRemovals,
       unchanged: lastRun.unchanged,
       files: lastRun.files,
       totalBytes,
@@ -719,6 +722,7 @@ if (clean) {
         added: added.map((e) => e.url),
         changed: changed.map((e) => e.url),
         removed: removed.map((e) => e.url),
+        pendingRemovals: pendingRemovals.map((e) => e.url),
         files: lastRun.files,
         totalBytes,
       }) + '\n',
@@ -733,6 +737,7 @@ if (clean) {
       `- Added: **${added.length}**`,
       `- Changed: **${changed.length}**`,
       `- Removed: **${removed.length}**`,
+      `- Pending removals (kept this run): ${pendingRemovals.length}`,
       `- Unchanged: ${lastRun.unchanged}`,
       `- Files in mirror: ${lastRun.files} (${totalBytes} bytes)`,
       `- Icon dataset: ${manifest.coverage ? `${manifest.coverage.icons} icons / ${manifest.coverage.groups} groups` : 'n/a'}`,
@@ -753,6 +758,11 @@ if (clean) {
       for (const e of removed) lines.push(`| ${e.url} | \`${e.path}\` | ${e.reason} |`);
       lines.push('');
     }
+    if (pendingRemovals.length) {
+      lines.push('## Pending removals (kept until the next miss)', '', '| URL | Path | Consecutive misses | Reason |', '| --- | --- | ---: | --- |');
+      for (const e of pendingRemovals) lines.push(`| ${e.url} | \`${e.path}\` | ${e.misses} | ${e.reason} |`);
+      lines.push('');
+    }
     if (lastRun.missing.length) {
       lines.push('## Referenced but missing upstream (not mirrored)', '');
       for (const u of lastRun.missing) lines.push(`- ${u} — HTTP ${missingSorted[u]?.status}`);
@@ -765,7 +775,7 @@ if (clean) {
 log(
   `[icmt] ${clean ? 'OK' : 'FAILED'} — checked ${lastRun.checked}, files ${lastRun.files} (${totalBytes} bytes), ` +
     `added ${added.length}, changed ${changed.length}, removed ${removed.length}, unchanged ${lastRun.unchanged}` +
-    (pendingRemovalCount ? `, pending-removal ${pendingRemovalCount}` : ''),
+    (pendingRemovals.length ? `, pending-removal ${pendingRemovals.length}` : ''),
 );
 if (manifest.coverage) log(`[icmt] icon dataset: ${manifest.coverage.icons} icons in ${manifest.coverage.groups} groups`);
 if (lastRun.missing.length) log(`[icmt] referenced-but-missing: ${lastRun.missing.join(', ')}`);

@@ -50,7 +50,7 @@ jobs:
             echo "No upstream changes."
             exit 0
           fi
-          SUMMARY=$(node -e "const c=require('./crawler/state/last-change.json'); console.log(c.added.length+' added, '+c.changed.length+' changed, '+c.removed.length+' removed')")
+          SUMMARY=$(node -e "const fs=require('fs');const p='./crawler/state/last-change.json';if(!fs.existsSync(p)){console.log('state refresh');process.exit(0)}const c=JSON.parse(fs.readFileSync(p,'utf8'));let s=c.added.length+' added, '+c.changed.length+' changed, '+c.removed.length+' removed';if(c.pendingRemovals&&c.pendingRemovals.length)s+=', '+c.pendingRemovals.length+' pending removal(s)';console.log(s)")
           git commit -m "mirror: sync icomo-ten.vercel.app (${SUMMARY})" -m "Automated crawl at $(date -u +%FT%TZ). Manifest: crawler/state/manifest.json; report: crawler/reports/."
           git pull --rebase --autostash origin main
           git push origin HEAD:main
