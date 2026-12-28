@@ -1,0 +1,7 @@
+# The mirrored site must stay byte-identical on every OS: never convert its line endings.
+mirror/** -text
+mirror/**/*.png binary
+mirror/**/*.woff2 binary
+
+# Crawler sources and state use LF in the repository.
+* text=auto eol=lf
