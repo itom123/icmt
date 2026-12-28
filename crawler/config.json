@@ -1,0 +1,19 @@
+{
+  "origin": "https://icomo-ten.vercel.app",
+  "seeds": [
+    "/",
+    "/robots.txt",
+    "/sitemap.xml"
+  ],
+  "mirrorDir": "mirror",
+  "stateDir": "crawler/state",
+  "reportsDir": "crawler/reports",
+  "concurrency": 4,
+  "requestsPerSecond": 5,
+  "timeoutMs": 30000,
+  "retries": 3,
+  "confirmRemovals": 2,
+  "maxFiles": 5000,
+  "maxTotalBytes": 209715200,
+  "userAgent": "ICOMO-MirrorBot/1.0 (+https://github.com/itom123/icmt)"
+}

@@ -1,0 +1,67 @@
+name: crawl
+
+on:
+  schedule:
+    # Hourly at :17 UTC. GitHub may delay scheduled runs under load.
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'crawler/*.mjs'
+      - 'crawler/config.json'
+      - '.github/workflows/crawl.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: icmt-crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout mirror
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Crawl and compare
+        id: crawl
+        run: node crawler/crawl.mjs
+
+      - name: Verify mirror integrity
+        run: node crawler/verify.mjs
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "icmt-crawler[bot]"
+          git config user.email "41898282+icmt-crawler[bot]@users.noreply.github.com"
+          git add -A mirror crawler/state crawler/reports
+          if git diff --cached --quiet; then
+            echo "No upstream changes."
+            exit 0
+          fi
+          SUMMARY=$(node -e "const c=require('./crawler/state/last-change.json'); console.log(c.added.length+' added, '+c.changed.length+' changed, '+c.removed.length+' removed')")
+          git commit -m "mirror: sync icomo-ten.vercel.app (${SUMMARY})" -m "Automated crawl at $(date -u +%FT%TZ). Manifest: crawler/state/manifest.json; report: crawler/reports/."
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
+
+      - name: Upload run summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crawl-run-${{ github.run_id }}
+          path: |
+            crawler/state/last-run.json
+            crawler/reports/
+          if-no-files-found: ignore
+          retention-days: 14

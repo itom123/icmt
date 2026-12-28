@@ -1,0 +1,122 @@
+{
+  "at": "2026-12-28T06:34:38.970Z",
+  "origin": "https://icomo-ten.vercel.app",
+  "added": [
+    {
+      "url": "https://icomo-ten.vercel.app/",
+      "path": "index.html",
+      "bytes": 16662
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/robots.txt",
+      "path": "robots.txt",
+      "bytes": 74
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/sitemap.xml",
+      "path": "sitemap.xml",
+      "bytes": 312
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/img/ogp.png?v=2",
+      "path": "assets/img/ogp.png",
+      "bytes": 40546
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/favicon.svg",
+      "path": "favicon.svg",
+      "bytes": 242
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/fonts/zen-maru-gothic-400.woff2",
+      "path": "assets/fonts/zen-maru-gothic-400.woff2",
+      "bytes": 172592
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/css/style.css",
+      "path": "assets/css/style.css",
+      "bytes": 48449
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/js/guard.js",
+      "path": "assets/js/guard.js",
+      "bytes": 146
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/js/engine.js",
+      "path": "assets/js/engine.js",
+      "bytes": 65764
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/js/icons.js",
+      "path": "assets/js/icons.js",
+      "bytes": 282926
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/js/paint.js",
+      "path": "assets/js/paint.js",
+      "bytes": 2235
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/js/motion.js",
+      "path": "assets/js/motion.js",
+      "bytes": 11387
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/js/svg.js",
+      "path": "assets/js/svg.js",
+      "bytes": 6644
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/js/craft.js",
+      "path": "assets/js/craft.js",
+      "bytes": 13172
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/js/zip.js",
+      "path": "assets/js/zip.js",
+      "bytes": 1792
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/js/app.js",
+      "path": "assets/js/app.js",
+      "bytes": 43785
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/terms.html",
+      "path": "terms.html",
+      "bytes": 6444
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/img/ogp.png",
+      "path": "assets/img/ogp__q_4b885dca.png",
+      "bytes": 40546
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/fonts/montserrat.woff2",
+      "path": "assets/fonts/montserrat.woff2",
+      "bytes": 21468
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/fonts/zen-maru-gothic-500.woff2",
+      "path": "assets/fonts/zen-maru-gothic-500.woff2",
+      "bytes": 175212
+    },
+    {
+      "url": "https://icomo-ten.vercel.app/assets/js/vendor/paper-core.min.js",
+      "path": "assets/js/vendor/paper-core.min.js",
+      "bytes": 208492
+    }
+  ],
+  "changed": [],
+  "removed": [],
+  "unchanged": 0,
+  "files": 21,
+  "totalBytes": 1158890,
+  "coverage": {
+    "icons": 1032,
+    "groups": 20,
+    "firstIconId": "menu",
+    "lastIconId": "ghost"
+  }
+}

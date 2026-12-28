@@ -1,0 +1,15 @@
+{
+  "name": "icmt-mirror",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Complete mirror of icomo-ten.vercel.app with hourly change detection",
+  "scripts": {
+    "crawl": "node crawler/crawl.mjs",
+    "verify": "node crawler/verify.mjs",
+    "serve": "node crawler/serve.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Per-run telemetry (checked every run, never committed, so no-op runs stay diff-free)
+crawler/state/last-run.json
+crawler/state/*.tmp
+crawler/state/*.tmp-*
