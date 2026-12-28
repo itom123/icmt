@@ -520,14 +520,17 @@ async function handleResult(item, r) {
   }
   if (needsWrite) await atomicWrite(target, buf);
 
-  const contentType = r.headers.get('content-type') || 'application/octet-stream';
+  const freshContentType = r.headers.get('content-type') || 'application/octet-stream';
+  // HTTP validators are only recorded when the bytes actually change. Vercel recomputes
+  // Last-Modified on each request, so refreshing these on a no-op run would dirty the
+  // manifest and create endless empty "sync" commits.
   const entry = {
     path: rel,
     sha256: hash,
     bytes: buf.length,
-    contentType,
-    etag: r.headers.get('etag') || null,
-    lastModified: r.headers.get('last-modified') || null,
+    contentType: contentChanged ? freshContentType : prevEntry.contentType || freshContentType,
+    etag: contentChanged ? r.headers.get('etag') || null : prevEntry.etag ?? null,
+    lastModified: contentChanged ? r.headers.get('last-modified') || null : prevEntry.lastModified ?? null,
     finalUrl: r.finalUrl,
     firstSeen: prevEntry?.firstSeen || startedAt,
     lastChanged: contentChanged ? startedAt : prevEntry.lastChanged,
@@ -557,6 +560,7 @@ async function handleResult(item, r) {
     }
   }
 
+  const contentType = entry.contentType;
   const refs = extractRefs(rel, contentType, buf, r.finalUrl);
   const isJsAsset = /\.m?js$/i.test(rel) || contentType.toLowerCase().includes('javascript');
   for (const ref of refs) {
