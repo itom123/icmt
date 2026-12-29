@@ -295,6 +295,11 @@
       } else ok = await copyText(await code);
     } catch (e) { ok = false; }
     flash(btn, ok, byId.get(id).name);
+    if (ok) count('コピー', options && options.moving ? 'motion' : 'svg', { アイコン: byId.get(id).name });
+  };
+  const SENT_AS = { svg: 'SVG', motion: '動きつきSVG', react: 'React', 'react-move': 'React・動きつき' };
+  const count = (name, kind, what) => {
+    if (window.ICOMO_VISIT) window.ICOMO_VISIT(name, { ...what, テイスト: tasteOf(store.taste).name, 形式: SENT_AS[kind] || `PNG ${kind}px` });
   };
   const saveBlob = (blob, name) => {
     const a = document.createElement('a');
@@ -752,13 +757,20 @@
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   $('.js-outline').addEventListener('change', drawCode);
   $('.js-code-kind').addEventListener('change', (e) => { state.code = e.target.value; drawCode(); });
-  $('.js-code-copy').addEventListener('click', async (e) => { const btn = e.currentTarget; flash(btn, await copyText($('.js-code').textContent)); });
+  $('.js-code-copy').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const { code, icon } = state;
+    const ok = await copyText($('.js-code').textContent);
+    flash(btn, ok);
+    if (ok) count('コピー', code, { アイコン: byId.get(icon).name });
+  });
   $('.js-save-list').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-save]');
     if (!b) return;
     try {
       const { name, blob } = await fileOf(state.icon, b.dataset.save, $('.js-outline').checked);
       saveBlob(blob, name);
+      count('保存', b.dataset.save, { アイコン: byId.get(state.icon).name });
     } catch (err) { say('保存できませんでした。ページを開き直してください。'); }
   });
 
@@ -826,6 +838,7 @@
       const kind = type === 'svg' ? 'svg' : type === 'motion' ? `svg-${store.motion}` : `png-${type}`;
       const name = `icomo-${store.taste}-${kind}.zip`;
       saveBlob(zip(files), name);
+      count('まとめて保存', type, { 個数: files.length });
       bagState.textContent = `${files.length}個を ${name} に保存しました`;
     } catch (err) { bagState.textContent = '保存できませんでした。ページを開き直してください。'; }
     $('.js-bag-body').inert = false;

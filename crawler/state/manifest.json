@@ -4,14 +4,26 @@
   "files": {
     "https://icomo-ten.vercel.app/": {
       "path": "index.html",
-      "sha256": "76ef1da082510804bb7306b0bb53fedee10be913f24a3e826d8cc6ee273328a3",
-      "bytes": 16662,
+      "sha256": "463352ab6f9e93b0417188252baf91401f0c3291893441de27629acb71023c28",
+      "bytes": 16732,
       "contentType": "text/html; charset=utf-8",
-      "etag": "W/\"621ff8cdc794634fecbfd13766784497\"",
-      "lastModified": "Mon, 28 Dec 2026 05:46:47 GMT",
+      "etag": "W/\"e180bb0b3fe4af37875936e52ce90fa8\"",
+      "lastModified": "Tue, 29 Dec 2026 00:51:44 GMT",
       "finalUrl": "https://icomo-ten.vercel.app/",
       "firstSeen": "2026-12-28T06:34:38.970Z",
-      "lastChanged": "2026-12-28T06:34:38.970Z",
+      "lastChanged": "2026-12-29T01:50:28.590Z",
+      "misses": 0
+    },
+    "https://icomo-ten.vercel.app/_vercel/insights/script.js": {
+      "path": "_vercel/insights/script.js",
+      "sha256": "ff99d37b7bef6369731037824f61d0f8007c38e0272bac56fe370ad69914e358",
+      "bytes": 4518,
+      "contentType": "application/javascript; charset=utf-8",
+      "etag": "W/\"f32c78a3c3b2610f26ede0fa994eed05\"",
+      "lastModified": "Tue, 29 Dec 2026 01:48:39 GMT",
+      "finalUrl": "https://icomo-ten.vercel.app/_vercel/insights/script.js",
+      "firstSeen": "2026-12-29T01:50:28.590Z",
+      "lastChanged": "2026-12-29T01:50:28.590Z",
       "misses": 0
     },
     "https://icomo-ten.vercel.app/assets/css/style.css": {
@@ -40,26 +52,26 @@
     },
     "https://icomo-ten.vercel.app/assets/fonts/zen-maru-gothic-400.woff2": {
       "path": "assets/fonts/zen-maru-gothic-400.woff2",
-      "sha256": "f58df9b7f20607e2fc9c36df27288c7adda07f7ebef0b22ed5a14329454a4a48",
-      "bytes": 172592,
+      "sha256": "42e8fcb9fcc6e98c370b34a23da2f4ce8150928c532e9d4aabcf54bef39b9443",
+      "bytes": 173156,
       "contentType": "font/woff2",
-      "etag": "\"fcf6b50e131cf2e4441abeee43ddb302\"",
-      "lastModified": "Mon, 28 Dec 2026 05:52:14 GMT",
+      "etag": "\"e9929abea1e52c22c75ae7d2e0058768\"",
+      "lastModified": "Tue, 29 Dec 2026 00:51:44 GMT",
       "finalUrl": "https://icomo-ten.vercel.app/assets/fonts/zen-maru-gothic-400.woff2",
       "firstSeen": "2026-12-28T06:34:38.970Z",
-      "lastChanged": "2026-12-28T06:34:38.970Z",
+      "lastChanged": "2026-12-29T01:50:28.590Z",
       "misses": 0
     },
     "https://icomo-ten.vercel.app/assets/fonts/zen-maru-gothic-500.woff2": {
       "path": "assets/fonts/zen-maru-gothic-500.woff2",
-      "sha256": "9193db203e96173c5fbc02930f6fa26b3da0fd874427d1905766501af5fdb555",
-      "bytes": 175212,
+      "sha256": "0ee0fb8c9c4461b979f02c51f6e98ddc858bcf20b6984487a81faa9291f0e666",
+      "bytes": 175824,
       "contentType": "font/woff2",
-      "etag": "\"0b63026a9c8a302c9e37d1f1d6788881\"",
-      "lastModified": "Mon, 28 Dec 2026 05:52:14 GMT",
+      "etag": "\"108c191e9e2dec4fdce9091867e5e534\"",
+      "lastModified": "Tue, 29 Dec 2026 00:51:46 GMT",
       "finalUrl": "https://icomo-ten.vercel.app/assets/fonts/zen-maru-gothic-500.woff2",
       "firstSeen": "2026-12-28T06:34:38.970Z",
-      "lastChanged": "2026-12-28T06:34:38.970Z",
+      "lastChanged": "2026-12-29T01:50:28.590Z",
       "misses": 0
     },
     "https://icomo-ten.vercel.app/assets/img/ogp.png": {
@@ -88,14 +100,14 @@
     },
     "https://icomo-ten.vercel.app/assets/js/app.js": {
       "path": "assets/js/app.js",
-      "sha256": "d0c32b368cf26b17260018ccd43ddff93a66af15752fc46bffdaecf59ba8c277",
-      "bytes": 43785,
+      "sha256": "11bc51022e7c469fa2fd8df8fad9494691611cfd78169f5350c5a40534d57424",
+      "bytes": 44501,
       "contentType": "application/javascript; charset=utf-8",
-      "etag": "W/\"7adce392475bb9881385a9c42ff66662\"",
-      "lastModified": "Mon, 28 Dec 2026 06:30:58 GMT",
+      "etag": "W/\"e29fa05fd9c58f9174f6cffb91e15bf1\"",
+      "lastModified": "Tue, 29 Dec 2026 00:51:44 GMT",
       "finalUrl": "https://icomo-ten.vercel.app/assets/js/app.js",
       "firstSeen": "2026-12-28T06:34:38.970Z",
-      "lastChanged": "2026-12-28T06:34:38.970Z",
+      "lastChanged": "2026-12-29T01:50:28.590Z",
       "misses": 0
     },
     "https://icomo-ten.vercel.app/assets/js/craft.js": {
@@ -194,6 +206,18 @@
       "lastChanged": "2026-12-28T06:34:38.970Z",
       "misses": 0
     },
+    "https://icomo-ten.vercel.app/assets/js/visit.js": {
+      "path": "assets/js/visit.js",
+      "sha256": "f879c342939246e4b3a61ecae877966278140d97d1073d2896a769626cfbf65b",
+      "bytes": 481,
+      "contentType": "application/javascript; charset=utf-8",
+      "etag": "\"b41511c51205fcf6e768573f85e7fbb3\"",
+      "lastModified": "Tue, 29 Dec 2026 00:51:44 GMT",
+      "finalUrl": "https://icomo-ten.vercel.app/assets/js/visit.js",
+      "firstSeen": "2026-12-29T01:50:28.590Z",
+      "lastChanged": "2026-12-29T01:50:28.590Z",
+      "misses": 0
+    },
     "https://icomo-ten.vercel.app/assets/js/zip.js": {
       "path": "assets/js/zip.js",
       "sha256": "9b70edcb58b30856d637a5b93b855ed21250f883cbeaad7f9e236f103c1811ca",
@@ -244,14 +268,14 @@
     },
     "https://icomo-ten.vercel.app/terms.html": {
       "path": "terms.html",
-      "sha256": "2f99ad4bc499daf878287beeb19fc641157d1e048adffa5aba9868802b0ef204",
-      "bytes": 6444,
+      "sha256": "ac52763ab5321dc72dc08a5b7f71139ca3c6ffef30f52677c24bc25d5b86a62a",
+      "bytes": 7083,
       "contentType": "text/html; charset=utf-8",
-      "etag": "W/\"d3ff4b66432410273fd4232fdb7a6faa\"",
-      "lastModified": "Mon, 28 Dec 2026 05:59:54 GMT",
+      "etag": "W/\"05f680da95517517d436fbb7fac6c304\"",
+      "lastModified": "Tue, 29 Dec 2026 01:04:59 GMT",
       "finalUrl": "https://icomo-ten.vercel.app/terms.html",
       "firstSeen": "2026-12-28T06:34:38.970Z",
-      "lastChanged": "2026-12-28T06:34:38.970Z",
+      "lastChanged": "2026-12-29T01:50:28.590Z",
       "misses": 0
     }
   },
