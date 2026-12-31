@@ -4,14 +4,14 @@
   "files": {
     "https://icomo-ten.vercel.app/": {
       "path": "index.html",
-      "sha256": "463352ab6f9e93b0417188252baf91401f0c3291893441de27629acb71023c28",
-      "bytes": 16732,
+      "sha256": "c283b3f9c8b9c783edd97543480c91052e0fc4e1d2b1dcc865fb1bc51997887d",
+      "bytes": 2189,
       "contentType": "text/html; charset=utf-8",
-      "etag": "W/\"e180bb0b3fe4af37875936e52ce90fa8\"",
-      "lastModified": "Tue, 29 Dec 2026 00:51:44 GMT",
-      "finalUrl": "https://icomo-ten.vercel.app/",
+      "etag": "W/\"81eb95c53c7b2bc41c5eab973865e13b\"",
+      "lastModified": "Thu, 31 Dec 2026 17:40:25 GMT",
+      "finalUrl": "https://icomo-ten.vercel.app/maintenance.html",
       "firstSeen": "2026-12-28T06:34:38.970Z",
-      "lastChanged": "2026-12-29T01:50:28.590Z",
+      "lastChanged": "2026-12-31T17:52:19.822Z",
       "misses": 0
     },
     "https://icomo-ten.vercel.app/_vercel/insights/script.js": {
@@ -24,7 +24,7 @@
       "finalUrl": "https://icomo-ten.vercel.app/_vercel/insights/script.js",
       "firstSeen": "2026-12-29T01:50:28.590Z",
       "lastChanged": "2026-12-29T01:50:28.590Z",
-      "misses": 0
+      "misses": 1
     },
     "https://icomo-ten.vercel.app/assets/css/style.css": {
       "path": "assets/css/style.css",
@@ -84,7 +84,7 @@
       "finalUrl": "https://icomo-ten.vercel.app/assets/img/ogp.png",
       "firstSeen": "2026-12-28T06:34:38.970Z",
       "lastChanged": "2026-12-28T06:34:38.970Z",
-      "misses": 0
+      "misses": 1
     },
     "https://icomo-ten.vercel.app/assets/img/ogp.png?v=2": {
       "path": "assets/img/ogp.png",
@@ -96,7 +96,7 @@
       "finalUrl": "https://icomo-ten.vercel.app/assets/img/ogp.png?v=2",
       "firstSeen": "2026-12-28T06:34:38.970Z",
       "lastChanged": "2026-12-28T06:34:38.970Z",
-      "misses": 0
+      "misses": 1
     },
     "https://icomo-ten.vercel.app/assets/js/app.js": {
       "path": "assets/js/app.js",
@@ -108,7 +108,7 @@
       "finalUrl": "https://icomo-ten.vercel.app/assets/js/app.js",
       "firstSeen": "2026-12-28T06:34:38.970Z",
       "lastChanged": "2026-12-29T01:50:28.590Z",
-      "misses": 0
+      "misses": 1
     },
     "https://icomo-ten.vercel.app/assets/js/craft.js": {
       "path": "assets/js/craft.js",
@@ -120,7 +120,7 @@
       "finalUrl": "https://icomo-ten.vercel.app/assets/js/craft.js",
       "firstSeen": "2026-12-28T06:34:38.970Z",
       "lastChanged": "2026-12-28T06:34:38.970Z",
-      "misses": 0
+      "misses": 1
     },
     "https://icomo-ten.vercel.app/assets/js/engine.js": {
       "path": "assets/js/engine.js",
@@ -132,7 +132,7 @@
       "finalUrl": "https://icomo-ten.vercel.app/assets/js/engine.js",
       "firstSeen": "2026-12-28T06:34:38.970Z",
       "lastChanged": "2026-12-28T06:34:38.970Z",
-      "misses": 0
+      "misses": 1
     },
     "https://icomo-ten.vercel.app/assets/js/guard.js": {
       "path": "assets/js/guard.js",
@@ -144,7 +144,7 @@
       "finalUrl": "https://icomo-ten.vercel.app/assets/js/guard.js",
       "firstSeen": "2026-12-28T06:34:38.970Z",
       "lastChanged": "2026-12-28T06:34:38.970Z",
-      "misses": 0
+      "misses": 1
     },
     "https://icomo-ten.vercel.app/assets/js/icons.js": {
       "path": "assets/js/icons.js",
@@ -156,7 +156,7 @@
       "finalUrl": "https://icomo-ten.vercel.app/assets/js/icons.js",
       "firstSeen": "2026-12-28T06:34:38.970Z",
       "lastChanged": "2026-12-28T06:34:38.970Z",
-      "misses": 0
+      "misses": 1
     },
     "https://icomo-ten.vercel.app/assets/js/motion.js": {
       "path": "assets/js/motion.js",
@@ -168,7 +168,7 @@
       "finalUrl": "https://icomo-ten.vercel.app/assets/js/motion.js",
       "firstSeen": "2026-12-28T06:34:38.970Z",
       "lastChanged": "2026-12-28T06:34:38.970Z",
-      "misses": 0
+      "misses": 1
     },
     "https://icomo-ten.vercel.app/assets/js/paint.js": {
       "path": "assets/js/paint.js",
@@ -180,7 +180,7 @@
       "finalUrl": "https://icomo-ten.vercel.app/assets/js/paint.js",
       "firstSeen": "2026-12-28T06:34:38.970Z",
       "lastChanged": "2026-12-28T06:34:38.970Z",
-      "misses": 0
+      "misses": 1
     },
     "https://icomo-ten.vercel.app/assets/js/svg.js": {
       "path": "assets/js/svg.js",
@@ -192,7 +192,7 @@
       "finalUrl": "https://icomo-ten.vercel.app/assets/js/svg.js",
       "firstSeen": "2026-12-28T06:34:38.970Z",
       "lastChanged": "2026-12-28T06:34:38.970Z",
-      "misses": 0
+      "misses": 1
     },
     "https://icomo-ten.vercel.app/assets/js/vendor/paper-core.min.js": {
       "path": "assets/js/vendor/paper-core.min.js",
@@ -204,7 +204,7 @@
       "finalUrl": "https://icomo-ten.vercel.app/assets/js/vendor/paper-core.min.js",
       "firstSeen": "2026-12-28T06:34:38.970Z",
       "lastChanged": "2026-12-28T06:34:38.970Z",
-      "misses": 0
+      "misses": 1
     },
     "https://icomo-ten.vercel.app/assets/js/visit.js": {
       "path": "assets/js/visit.js",
@@ -216,7 +216,7 @@
       "finalUrl": "https://icomo-ten.vercel.app/assets/js/visit.js",
       "firstSeen": "2026-12-29T01:50:28.590Z",
       "lastChanged": "2026-12-29T01:50:28.590Z",
-      "misses": 0
+      "misses": 1
     },
     "https://icomo-ten.vercel.app/assets/js/zip.js": {
       "path": "assets/js/zip.js",
@@ -228,7 +228,7 @@
       "finalUrl": "https://icomo-ten.vercel.app/assets/js/zip.js",
       "firstSeen": "2026-12-28T06:34:38.970Z",
       "lastChanged": "2026-12-28T06:34:38.970Z",
-      "misses": 0
+      "misses": 1
     },
     "https://icomo-ten.vercel.app/favicon.svg": {
       "path": "favicon.svg",
@@ -256,14 +256,14 @@
     },
     "https://icomo-ten.vercel.app/sitemap.xml": {
       "path": "sitemap.xml",
-      "sha256": "dee530c7b77e8db6bfc3525eefc739c4d49f5d3ca62420bc93480ea836dd25aa",
-      "bytes": 312,
-      "contentType": "application/xml",
-      "etag": "\"194e75c4612b757285531fdef586c0ca\"",
-      "lastModified": "Mon, 28 Dec 2026 06:36:13 GMT",
-      "finalUrl": "https://icomo-ten.vercel.app/sitemap.xml",
+      "sha256": "c283b3f9c8b9c783edd97543480c91052e0fc4e1d2b1dcc865fb1bc51997887d",
+      "bytes": 2189,
+      "contentType": "text/html; charset=utf-8",
+      "etag": "W/\"81eb95c53c7b2bc41c5eab973865e13b\"",
+      "lastModified": "Thu, 31 Dec 2026 17:40:25 GMT",
+      "finalUrl": "https://icomo-ten.vercel.app/maintenance.html",
       "firstSeen": "2026-12-28T06:34:38.970Z",
-      "lastChanged": "2026-12-28T06:34:38.970Z",
+      "lastChanged": "2026-12-31T17:52:19.822Z",
       "misses": 0
     },
     "https://icomo-ten.vercel.app/terms.html": {
@@ -276,7 +276,7 @@
       "finalUrl": "https://icomo-ten.vercel.app/terms.html",
       "firstSeen": "2026-12-28T06:34:38.970Z",
       "lastChanged": "2026-12-29T01:50:28.590Z",
-      "misses": 0
+      "misses": 1
     }
   },
   "missing": {},
